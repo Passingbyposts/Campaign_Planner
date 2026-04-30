@@ -6,6 +6,28 @@ features that drive your story, link them all with `[[refs]]`. Everything
 lives as plain markdown and YAML files in `data/` and `config/` — no
 cloud, no database, easy to back up, easy to diff.
 
+Plonk in an map and add pins, each pin has a section for you to write information and attach images 
+<img width="1994" height="779" alt="image" src="https://github.com/user-attachments/assets/cf40e70a-0dc2-4e7f-910c-362c403ffbab" />
+
+Add quick details and double clicking pins can take you to the next map or select from drop down
+
+<img width="2022" height="945" alt="image" src="https://github.com/user-attachments/assets/a49d2cc6-9cf1-4e20-89e6-fbbef1dfd195" />
+
+Need to map out features of do a mind craph it can create and link many notes together
+
+<img width="2017" height="950" alt="image" src="https://github.com/user-attachments/assets/a42f7b92-d1c7-41c0-98d0-e28ca6b33307" />
+
+Story boards for routing or deicsion trees
+
+<img width="2327" height="944" alt="image" src="https://github.com/user-attachments/assets/03f933e3-ca97-41ef-9d88-34a16d499517" />
+
+Method to track characters and link them to points, maps stories etc
+
+<img width="2323" height="955" alt="image" src="https://github.com/user-attachments/assets/5ad1a6a8-527b-4f6f-8e03-8226a68d6b70" />
+
+Add your own pin types, event tpyes or terrains 
+
+
 Built with **Bun + Svelte 5 + Leaflet + xyflow**. Runs locally. Stays
 local.
 
