@@ -14,9 +14,18 @@ if [ ! -d "node_modules" ]; then
   exit 1
 fi
 
-if ! command -v bun >/dev/null 2>&1; then
-  echo "[error] Bun is not on PATH. Reopen your terminal after installing,"
-  echo "or re-run ./install.sh."
+# Bun resolution: prefer the version on PATH, fall back to the default
+# install location ($HOME/.bun/bin/bun). Without the fallback, running
+# ./run.sh in the same shell that just ran ./install.sh fails — bun's
+# installer updates rc files, but the parent shell's PATH stays stale
+# until a new shell starts.
+if command -v bun >/dev/null 2>&1; then
+  BUN=bun
+elif [ -x "$HOME/.bun/bin/bun" ]; then
+  BUN="$HOME/.bun/bin/bun"
+else
+  echo "[error] Bun was not found on PATH or at \$HOME/.bun/bin/bun."
+  echo "Run ./install.sh first to fetch it."
   exit 1
 fi
 
@@ -62,4 +71,4 @@ open_browser() {
 
 # Foreground: run the dev server. Ctrl+C stops everything via
 # concurrently --kill-others.
-exec bun run dev
+exec "$BUN" run dev

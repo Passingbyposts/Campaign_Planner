@@ -12,29 +12,53 @@ echo === Campaign Planner Install =============================
 echo Working dir: %CD%
 echo.
 
-REM Check Bun is installed.
+REM Check Bun is installed; if not, fetch and install it from bun.sh. Goto-
+REM based flow because batch evaluates %VAR% inside parens at parse time, so
+REM setting BUN inside an `if (...)` block and reading it on the next line
+REM doesn't work without delayed expansion. Linear gotos sidestep that.
 where bun >nul 2>&1
+if errorlevel 1 goto :install_bun
+set "BUN=bun"
+goto :have_bun
+
+:install_bun
+echo Bun is not installed. Installing from https://bun.sh ...
+echo (one-time download, ~30MB; the planner needs it to run)
+echo.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm bun.sh/install.ps1 | iex"
 if errorlevel 1 (
-  echo [error] Bun is not installed or not on PATH.
   echo.
-  echo Install it from https://bun.sh:
-  echo.
-  echo   powershell -c "irm bun.sh/install.ps1 ^| iex"
-  echo.
-  echo Then close and reopen this terminal and re-run install.bat.
-  echo.
+  echo [error] Bun install failed. See output above.
+  echo You can try installing manually: https://bun.sh
   pause
   exit /b 1
 )
+REM Bun's installer writes to %USERPROFILE%\.bun\bin and updates the user PATH,
+REM but the running cmd inherits the parent's PATH and won't see the change
+REM until a new shell starts. Reference the absolute path so this same script
+REM can finish the bun install step without making the user reopen anything.
+set "BUN=%USERPROFILE%\.bun\bin\bun.exe"
+if not exist "%BUN%" (
+  echo.
+  echo [error] Bun install seemed to succeed but bun.exe was not found at:
+  echo   %BUN%
+  echo Try opening a new terminal and running install.bat again.
+  pause
+  exit /b 1
+)
+echo.
+echo Bun installed to %BUN%
+echo.
 
-for /f "tokens=*" %%V in ('bun --version 2^>nul') do set BUN_VER=%%V
+:have_bun
+for /f "tokens=*" %%V in ('"%BUN%" --version 2^>nul') do set BUN_VER=%%V
 echo Bun version: %BUN_VER%
 echo.
 echo Installing dependencies. This downloads ~100MB of packages
 echo into node_modules\ - first run takes 10-30 seconds.
 echo.
 
-bun install
+"%BUN%" install
 if errorlevel 1 (
   echo.
   echo [error] bun install failed. See output above.

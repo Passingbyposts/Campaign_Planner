@@ -29,14 +29,26 @@ if not exist "node_modules" (
   exit /b 1
 )
 
+REM Bun resolution: prefer the version on PATH, fall back to the default
+REM install location (%USERPROFILE%\.bun\bin\bun.exe). Without the fallback,
+REM running run.bat in the same cmd session that just ran install.bat fails —
+REM the bun installer updates the user PATH, but the parent shell's copy is
+REM stale until a new terminal starts.
 where bun >nul 2>&1
-if errorlevel 1 (
-  echo.
-  echo [error] Bun is not on PATH. Reopen your terminal after installing,
-  echo or re-run install.bat.
-  pause
-  exit /b 1
-)
+if errorlevel 1 goto :try_default_bun
+set "BUN=bun"
+goto :have_bun
+
+:try_default_bun
+set "BUN=%USERPROFILE%\.bun\bin\bun.exe"
+if exist "%BUN%" goto :have_bun
+echo.
+echo [error] Bun was not found on PATH or at %USERPROFILE%\.bun\bin\bun.exe
+echo Run install.bat first to fetch it.
+pause
+exit /b 1
+
+:have_bun
 
 echo.
 echo === Campaign Planner =====================================
@@ -62,6 +74,6 @@ REM `timeout` with a GNU version that doesn't understand /t.
 start "" /b cmd /c "ping -n 5 127.0.0.1 >nul 2>&1 && start http://localhost:5173"
 
 REM Foreground: run the dev server. Ctrl+C or window close stops it.
-bun run dev
+"%BUN%" run dev
 
 endlocal
