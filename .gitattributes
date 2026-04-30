@@ -1,5 +1,5 @@
 # Cross-platform line endings: text → LF in repo, native in working tree on Windows.
-# Keeps Surface Pro <-> 5090 syncs from generating spurious diffs.
+# Avoids spurious diffs when collaborators are on different OSes.
 * text=auto eol=lf
 
 *.md      text eol=lf
