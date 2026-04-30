@@ -1,0 +1,28 @@
+# Reference movement speeds for the ruler / time-on-foot calculations.
+# Values in metres per second. Edit these to fit your campaign's pace —
+# the ruler tool reflects the numbers immediately.
+#
+# Real-world reference points:
+#   casual walk : ~1.4 m/s (5 km/h)
+#   hike pace   : ~1.5 m/s (5.5 km/h)
+#   jog         : ~3.0 m/s (11 km/h)
+#   horse trot  : ~4.0 m/s (14 km/h)
+#   horse canter: ~7.0 m/s (25 km/h)
+
+speeds:
+  - id: walk
+    label: Walk
+    mps: 1.4
+    color: "#5eb86b"
+  - id: run
+    label: Run
+    mps: 3.0
+    color: "#3a8fb7"
+  - id: sprint
+    label: Sprint
+    mps: 5.5
+    color: "#d4af37"
+  - id: horse
+    label: On horseback
+    mps: 7.0
+    color: "#b07da8"

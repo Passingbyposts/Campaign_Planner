@@ -1,0 +1,21 @@
+# Cross-platform line endings: text → LF in repo, native in working tree on Windows.
+# Keeps Surface Pro <-> 5090 syncs from generating spurious diffs.
+* text=auto eol=lf
+
+*.md      text eol=lf
+*.svelte  text eol=lf
+*.ts      text eol=lf
+*.js      text eol=lf
+*.json    text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.html    text eol=lf
+*.css     text eol=lf
+*.geojson text eol=lf
+
+# Binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.lock binary

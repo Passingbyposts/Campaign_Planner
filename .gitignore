@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.vite
+.DS_Store
+.vscode/
+.idea/
+*.log
+.env
+.env.local
+
+# Per-user shortcuts created by install.bat. Rebuilt on next install.
+*.lnk
+
+# Generic zip ignore, with the bundled demo as an explicit exception so it
+# ships in the repo for users browsing samples/.
+*.zip
+!samples/demo-campaign.zip
+
+# User-generated content — NOT committed for the public repo. Forks for
+# private use can drop these lines and commit data/ + assets/maps/.
+data/*
+!data/.gitkeep
+assets/maps/*
+!assets/maps/.gitkeep
+assets/locations/*
+!assets/locations/.gitkeep
+assets/features/*
+!assets/features/.gitkeep

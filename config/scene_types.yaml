@@ -1,0 +1,53 @@
+scene_types:
+  - id: combat
+    label: Combat
+    emoji: ⚔️
+    color: '#cf4040'
+  - id: social
+    label: Social
+    emoji: 💬
+    color: '#5b8def'
+  - id: discovery
+    label: Discovery
+    emoji: 🔍
+    color: '#7d7d86'
+  - id: travel
+    label: Travel
+    emoji: 🚶
+    color: '#79d090'
+  - id: boss
+    label: Boss
+    emoji: 👑
+    color: '#d4af37'
+  - id: investigation
+    label: Investigation
+    emoji: 🕵
+    color: '#a875d8'
+  - id: puzzle
+    label: Puzzle
+    emoji: 🧩
+    color: '#ec9b3b'
+  - id: stealth
+    label: Stealth
+    emoji: 🌑
+    color: '#404060'
+  - id: chase
+    label: Chase
+    emoji: 🏃
+    color: '#e36a4d'
+  - id: rest
+    label: Rest
+    emoji: 🌙
+    color: '#5a8a78'
+  - id: revelation
+    label: Revelation
+    emoji: ✨
+    color: '#f5c75e'
+  - id: roleplay
+    label: Roleplay
+    emoji: 🎭
+    color: '#b377d8'
+  - id: decision
+    label: Decision
+    emoji: ⚖
+    color: '#d8a877'

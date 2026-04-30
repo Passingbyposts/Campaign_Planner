@@ -1,0 +1,18 @@
+# World scale and units.
+#
+# size:        side length of the square world in game units. The map PNG
+#              is stretched to fit a (size x size) bounding box; pin coords
+#              are stored in these units. Change with care — existing pins
+#              keep their numeric coords, so doubling `size` halves where
+#              they appear on the map. Use `bun run scripts/rescale-coords.ts`
+#              to migrate pins after a scale change.
+#
+# unit:        human-readable name for one game unit (metre, foot, league…)
+# unit_symbol: short form shown on the ruler tooltip ("m", "ft", "lg")
+# bounds_label: free-text shown in the Settings panel for context only.
+
+world:
+  size: 12000
+  unit: "metre"
+  unit_symbol: "m"
+  bounds_label: "12 km × 12 km"

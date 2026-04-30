@@ -1,0 +1,47 @@
+brushes:
+  - id: water
+    label: Water
+    color: '#3b6fa8'
+    fillOpacity: 0.45
+    kind: polygon
+  - id: hills
+    label: Hills
+    color: '#a08a4f'
+    fillOpacity: 0.35
+    kind: polygon
+  - id: mountains
+    label: Mountains
+    color: '#5a4a40'
+    fillOpacity: 0.45
+    kind: polygon
+  - id: forest
+    label: Forest
+    color: '#2f5d3a'
+    fillOpacity: 0.4
+    kind: polygon
+  - id: plains
+    label: Plains
+    color: '#c9b87a'
+    fillOpacity: 0.3
+    kind: polygon
+  - id: river
+    label: River
+    color: '#4a8bc2'
+    fillOpacity: 0.85
+    kind: polyline
+    width: 40
+    meander: true
+    meander_amplitude: 80
+    meander_frequency: 0.005
+  - id: road
+    label: Road
+    color: '#6b5a3e'
+    fillOpacity: 0.85
+    kind: polyline
+    width: 18
+    meander: false
+  - id: brush-8
+    label: New brush
+    color: '#888888'
+    fillOpacity: 0.4
+    kind: polygon

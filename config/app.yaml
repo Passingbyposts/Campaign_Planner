@@ -1,0 +1,4 @@
+app:
+  name: Campaign Planner
+  short_name: Planner
+  tagline: A markdown-driven map and feature planner for tabletop campaigns.

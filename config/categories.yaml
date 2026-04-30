@@ -1,0 +1,76 @@
+categories:
+  - id: city
+    label: City
+    dir: locations
+    color: '#e6c14b'
+    group: Settlements
+  - id: town
+    label: Town
+    dir: locations
+    color: '#d4af37'
+    group: Settlements
+  - id: village
+    label: Village
+    dir: locations
+    color: '#b88830'
+    group: Settlements
+  - id: dwelling
+    label: Dwelling
+    dir: locations
+    color: '#8a7322'
+    group: Settlements
+  - id: stronghold
+    label: Stronghold
+    dir: locations
+    color: '#5a3030'
+    group: Settlements
+  - id: outpost
+    label: Outpost
+    dir: locations
+    color: '#a8703a'
+    group: Settlements
+  - id: camp
+    label: Camp
+    dir: locations
+    color: '#c46e2c'
+    group: Settlements
+  - id: port
+    label: Port
+    dir: locations
+    color: '#3a8fb7'
+    group: Settlements
+  - id: dungeon
+    label: Dungeon
+    dir: locations
+    color: '#b03030'
+    group: Adventure sites
+  - id: cave
+    label: Cave
+    dir: locations
+    color: '#5c4636'
+    group: Adventure sites
+  - id: ruin
+    label: Ruin
+    dir: locations
+    color: '#8a7575'
+    group: Adventure sites
+  - id: house
+    label: House
+    dir: locations
+    color: '#7a8c5b'
+    group: POIs
+  - id: bridge
+    label: Bridge
+    dir: locations
+    color: '#6b8b9b'
+    group: POIs
+  - id: landmark
+    label: Landmark
+    dir: locations
+    color: '#5e8c5b'
+    group: POIs
+  - id: shrine
+    label: Shrine
+    dir: locations
+    color: '#c4a5d8'
+    group: POIs

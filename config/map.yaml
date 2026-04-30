@@ -1,0 +1,13 @@
+# Map backdrop image.
+#
+# filename: PNG file in assets/maps/ used as the map background. Drop a
+#           replacement PNG into the planner via the Map tab (or copy one
+#           into assets/maps/ and update this filename to match).
+#
+# upload_target: where the Map tab's upload button writes the uploaded
+#                file. Usually the same as `filename` so an upload replaces
+#                the active backdrop in place.
+
+map:
+  filename: "regional.png"
+  upload_target: "regional.png"
