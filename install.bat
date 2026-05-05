@@ -73,7 +73,13 @@ REM This is what the user drags to their taskbar / Start menu / desktop -
 REM cmd.exe's window icon can't be customised from inside a .bat, but a
 REM shortcut's icon can, and Windows uses it for both the pinned tile and
 REM the launching application.
-powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\make-shortcut.ps1" -ShortcutPath (Join-Path "%CD%" "Campaign Planner.lnk") -TargetPath (Join-Path "%CD%" "run.bat") -WorkingDirectory "%CD%" -IconPath (Join-Path "%CD%" "icon.ico") -AppId "CampaignPlanner.App"
+REM Paths are built here in cmd, not via PowerShell's Join-Path. cmd treats
+REM `(Join-Path ...)` as literal tokens, so PowerShell -File saw stray
+REM positional args ("A positional parameter cannot be found...").
+set "SHORTCUT=%CD%\Campaign Planner.lnk"
+set "TARGET=%CD%\run.bat"
+set "ICON=%CD%\icon.ico"
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\make-shortcut.ps1" -ShortcutPath "%SHORTCUT%" -TargetPath "%TARGET%" -WorkingDirectory "%CD%" -IconPath "%ICON%" -AppId "CampaignPlanner.App"
 
 echo.
 echo === Install complete =====================================

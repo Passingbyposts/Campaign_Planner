@@ -23,7 +23,11 @@
 html, body, #app {
   margin: 0;
   padding: 0;
-  height: 100%;
+  /* Pin to the dynamic viewport. Falling back to 100% relies on a clean
+     parent chain (html→body→#app), which some webviews break and which
+     iOS Safari shrinks under address-bar chrome. 100dvh always tracks
+     the visible viewport. */
+  height: 100dvh;
   background: var(--bg);
   color: var(--fg);
   overflow: hidden;

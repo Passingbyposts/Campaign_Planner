@@ -127,7 +127,7 @@
   .layout {
     display: grid;
     grid-template-rows: 44px 1fr;
-    height: 100%;
+    height: 100dvh;
   }
   header {
     display: flex;
